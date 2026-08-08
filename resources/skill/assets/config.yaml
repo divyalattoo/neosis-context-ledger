@@ -1,0 +1,85 @@
+# Vault configuration. Read by tools/brain.py.
+
+folders:
+  inbox: 00-Inbox
+  projects: 10-Projects
+  areas: 20-Areas
+  resources: 30-Resources
+  archive: 40-Archive
+
+types:
+  - note
+  - task
+  - plan
+  - project
+  - decision
+  - design
+  - blueprint
+  - documentation
+  - index
+  - log
+
+task_statuses:
+  - pending
+  - in_progress
+  - claimed
+  - verified
+  - blocked
+  - dropped
+
+# Statuses a task may hold before it has ever been claimed.
+# Freely editable in markdown — no incentive to misreport.
+freeform_statuses:
+  - pending
+  - in_progress
+
+# Once a task reaches any of these, its status is CLI-only.
+guarded_from:
+  - claimed
+  - verified
+
+verification_levels:
+  L0: exists
+  L1: reachable
+  L2: runs
+  L3: conforms
+  L4: equivalent
+  none: exploratory
+
+# Levels that automation cannot fully confirm; require explicit user approval.
+needs_approval_at_or_above: L3
+
+log_outcomes:
+  - pass
+  - fail
+  - error
+  - inconclusive
+
+check:
+  # Types excluded from retrieval and embedding. Logs are high-volume and
+  # near-identical; embedded, they dominate similarity and crowd out the
+  # notes that carry meaning. They stay reachable through the graph.
+  exclude_from_retrieval:
+    - log
+  # Warn if a design note has not been touched in this many days.
+  stale_design_days: 30
+
+  # Markdown that lives in the vault without being a note: vendored docs, a
+  # packaged skill, anything with its own frontmatter conventions. Validating
+  # these against the note schema produces noise, and noise is what teaches
+  # people to stop reading the checker.
+  exclude_paths: []
+
+retrieval:
+  # Tune against real queries. Vector similarity finds a way in; the graph
+  # decides what comes with it.
+  weights:
+    cosine: 1.0     # semantic similarity to the query
+    hop: 0.5  # closeness in the link graph to a matched note
+    recency: 0.2    # decay, 120-day half life
+    project: 0.4  # belongs to the active project
+    hub: 0.3        # project hubs and index notes
+  k: 8              # seed chunks taken from the vector search
+  hops: 2           # graph expansion depth
+  limit: 12         # retrieved notes in a bundle, above the unconditional set
+  char_budget: 60000

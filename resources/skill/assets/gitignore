@@ -1,0 +1,14 @@
+# Machine state — regenerable or machine-local
+.brain/ids.json
+.brain/runs/
+.brain/*.npz
+
+# Authoritative ledger — DO NOT ignore
+# .brain/transitions.jsonl is versioned deliberately.
+# It is the audit trail; losing it makes claims undiagnosable.
+
+CLAUDE.local.md
+.obsidian/workspace*.json
+__pycache__/
+*.pyc
+.DS_Store

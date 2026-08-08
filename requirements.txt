@@ -1,0 +1,10 @@
+# Truth layer — check, claim, transition, tally, prime, index.
+# This is the only hard dependency. If the retrieval layer below fails to
+# install, everything that guards work correctness still functions.
+pyyaml>=6.0
+
+# Retrieval layer — embed, query, bundle.
+# fastembed is ONNX-based (~50MB), deliberately chosen over sentence-transformers
+# to avoid a multi-gigabyte torch install.
+numpy>=1.24
+fastembed>=0.3
